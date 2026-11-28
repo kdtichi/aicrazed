@@ -1446,20 +1446,20 @@
         "ups phone number",
         "ups tracking help"
       ],
-      "phone": "1-877-289-6418",
-      "phoneNote": "For general customer service, UPS lists 1-800-742-5877.",
+      "phone": "1-800-742-5877",
+      "phoneNote": "UPS describes it as the line for non-urgent requests. For problems with UPS.com tools or your UPS account, it lists a separate technical support line, 1-877-289-6418. Hearing impaired: 1-800-833-0056.",
       "phoneAltNote": "",
-      "phoneLineLabel": "technical support line (website and account issues)",
-      "chatType": "chat",
-      "chatUrl": "https://www.ups.com/us/en/support.page",
-      "chatLabel": "UPS Support — Contact Us",
+      "phoneLineLabel": "customer service line",
+      "chatType": "none",
+      "chatUrl": "https://www.ups.com/us/en/support/contact-us",
+      "chatLabel": "UPS Help and Support Center",
       "hours": {
         "mode": "unspecified",
-        "text": "These hours are for UPS's general customer service line, 1-800-742-5877: Monday–Friday 7am–11pm, Saturday 8am–8pm, Eastern time. Other department lines have their own hours — see the source page."
+        "text": "UPS Customer Service hours: Monday–Friday 7am–11pm, Saturday 8am–8pm, Eastern time. Other UPS lines have their own hours — see the source page."
       },
-      "verifiedDate": "2026-10-01",
-      "sourceUrl": "https://www.ups.com/us/en/support.page",
-      "sourceLabel": "UPS Support page",
+      "verifiedDate": "2026-11-28",
+      "sourceUrl": "https://www.ups.com/us/en/support/contact-us",
+      "sourceLabel": "UPS Help and Support Center — Additional Contacts",
       "commonIssues": [
         {
           "issue": "Tracking a package",
@@ -1479,7 +1479,7 @@
         },
         {
           "issue": "Billing and invoices",
-          "solution": "Review your invoice online first to check which charges are disputed — UPS billing often itemizes surcharges separately from base shipping. Contact billing support above for anything that still looks wrong."
+          "solution": "Review your invoice online first to check which charges are disputed — UPS billing often itemizes surcharges separately from base shipping. If you have a paper invoice, UPS says to call the number printed on it; its other billing lines are on the source page."
         },
         {
           "issue": "International shipping support",
