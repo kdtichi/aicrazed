@@ -162,7 +162,7 @@ def layout(title, description, path, body, extra_head="", json_ld="", robots="in
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header__bar">
-    <a class="logo" href="/">aicrazed<span>.</span></a>
+    <a class="logo" href="/"><img class="logo__mark" src="/favicon.svg" alt="" width="32" height="32">aicrazed<span>.</span></a>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav aria-label="Primary">
       <ul class="site-nav" id="site-nav">{nav}</ul>
@@ -178,7 +178,7 @@ def layout(title, description, path, body, extra_head="", json_ld="", robots="in
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <a class="logo" href="/">aicrazed<span>.</span></a>
+      <a class="logo" href="/"><img class="logo__mark" src="/favicon.svg" alt="" width="32" height="32">aicrazed<span>.</span></a>
       <nav aria-label="Footer">
         <ul class="footer-nav">{footer_nav}</ul>
       </nav>

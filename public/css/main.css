@@ -101,6 +101,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   white-space: nowrap;
 }
 .logo span { color: var(--accent); }
+.logo { display: inline-flex; align-items: center; }
+.logo__mark { width: 32px; height: 32px; margin-right: 8px; flex: none; }
 .site-nav {
   display: flex;
   flex-wrap: wrap;
