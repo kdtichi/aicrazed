@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 claude-ads/
 aicrazed.com-audit/
+data/.backups/
+node_modules/

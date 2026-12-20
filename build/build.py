@@ -33,9 +33,9 @@ STATIC_PAGE_UPDATED = {
     "/": "2026-10-12",
     "/about/": "2026-10-01",
     "/contact/": "2026-10-01",
-    "/privacy/": "2026-10-01",
+    "/privacy/": "2026-12-17",
+    "/faq/": "2026-12-17",
 }
-CATEGORY_UPDATED = {"insurance": "2026-10-12", "email": "2026-10-12"}
 
 
 def esc(s):
@@ -51,6 +51,13 @@ def brand_by_slug(slug):
 
 def brands_in(cat_slug):
     return [b for b in BRANDS if b["category"] == cat_slug]
+
+
+def brand_og_image(slug):
+    """The brand's own social preview image if it exists, else the site default."""
+    if os.path.exists(os.path.join(PUBLIC, "og", slug + ".png")):
+        return "/og/{}.png".format(slug)
+    return "/og-image.png"
 
 
 def schema_phone(phone):
@@ -201,6 +208,7 @@ def layout(title, description, path, body, extra_head="", json_ld="", robots="in
 <script src="/js/hours.js" defer></script>
 <script src="/js/fonts-optout.js" defer></script>
 <script src="/js/nav-toggle.js" defer></script>
+<script src="/js/v.js" defer></script>
 </body>
 </html>
 """.format(
@@ -711,7 +719,7 @@ def render_brand(b):
         path="/brand/{}/".format(b["slug"]),
         body=body,
         json_ld=json_ld,
-        og_image="/og/{}.png".format(b["slug"]),
+        og_image=brand_og_image(b["slug"]),
     )
 
 
@@ -966,14 +974,15 @@ def render_privacy():
 </section>
 <section class="section container">
   <div class="prose">
-    <p><strong>Effective date: September 8, 2026</strong> &middot; Last updated: October 1, 2026</p>
+    <p><strong>Effective date: September 8, 2026</strong> &middot; Last updated: December 17, 2026</p>
 
     <p>aicrazed (&ldquo;aicrazed,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) publishes an independent directory of publicly available customer service contact information. This policy explains what little information we collect, and why.</p>
 
     <h2>Information we collect</h2>
     <p><strong>Information you send us.</strong> If you email us at <a href="mailto:help@aicrazed.com">help@aicrazed.com</a> &mdash; to report an outdated listing, request a brand be added, or ask a question &mdash; we receive your email address and whatever else you choose to include in that message. We use it only to respond to you and to investigate or correct the listing you wrote in about.</p>
     <p><strong>Information collected automatically.</strong> Like most websites, our hosting provider's servers log standard technical information with each request &mdash; things like IP address, browser type, the page requested, and the time of the request. We use these logs only to keep the site running securely and to understand aggregate traffic patterns (for example, which pages are popular). We do not use this information to build individual profiles or to track you across other sites.</p>
-    <p><strong>Cookies and local storage.</strong> aicrazed itself sets no cookies &mdash; no advertising cookies, no tracking cookies, no third-party analytics. That&rsquo;s also why you won&rsquo;t see a cookie banner here: there&rsquo;s nothing to ask your consent for on our end. (The one exception is the font request described just below.) Some pages use your browser&rsquo;s local storage for small, on-device conveniences, like remembering a UI preference; that data stays on your device and is never sent to us.</p>
+    <p><strong>Visit counter.</strong> We run our own simple visit counter. When a page loads, your browser tells our server which page was opened and which website sent you (if any). The server also sees your IP address, browser and rough country for that one request, but it does not store your IP address or any identifier that follows you. It adds one to a daily total for that page, referring site, country and device type, and keeps a short-lived, one-way scrambled marker for the day only so that a repeat visit the same day is not counted as a new visitor. The markers are deleted after the day ends. We also keep a count of page views per minute, with no identifiers at all, for about an hour so that we can see what is being read right now. No cookies are used, nothing is shared with another company, and nothing is counted if your browser sends Do Not Track or Global Privacy Control, or if you block scripts.</p>
+    <p><strong>Cookies and local storage.</strong> aicrazed sets no cookies for visitors &mdash; no advertising cookies, no tracking cookies, no third-party analytics. (A sign-in cookie exists only on the private staff page used to edit listings; visitors never receive it.) That&rsquo;s also why you won&rsquo;t see a cookie banner here: there&rsquo;s nothing to ask your consent for on our end. (The one exception is the font request described just below.) Some pages use your browser&rsquo;s local storage for small, on-device conveniences, like remembering a UI preference; that data stays on your device and is never sent to us.</p>
     <p><strong>Fonts.</strong> This site loads typefaces from Google Fonts rather than storing them ourselves. That means your browser makes a direct request to Google&rsquo;s servers to fetch them, which exposes your IP address to Google under its own privacy practices &mdash; not ours, and not something we control. No cookie is set by this request, but the IP address itself is personal data under laws like the GDPR, and courts in some jurisdictions have held that sending it to Google this way can require consent. If that matters to you, click &ldquo;Turn off Google Fonts&rdquo; in the footer of any page &mdash; it stops your browser from ever making that request, on this device, and the site falls back to your system&rsquo;s own fonts. See <a href="https://policies.google.com/privacy" rel="nofollow noopener" target="_blank">Google&rsquo;s Privacy Policy</a> for how Google handles the request when it does happen.</p>
 
     <h2>External links</h2>
@@ -1227,7 +1236,7 @@ FAQ_ITEMS = [
     ),
     (
         "Do you collect my personal information?",
-        "We don’t track you, and we don’t use advertising or analytics cookies. If you email us, we only use that to respond and to fix the listing you wrote in about. Full details are in the Privacy Policy.",
+        "We don’t track you, and we don’t use advertising or analytics cookies. We count page views with our own simple counter that stores no cookies, no IP addresses and nothing that identifies you, and it respects Do Not Track. If you email us, we only use that to respond and to fix the listing you wrote in about. Full details are in the Privacy Policy.",
     ),
     (
         "I think I called a scam number — what do I do?",
@@ -1378,6 +1387,12 @@ def build():
     logo_src = os.path.join(PUBLIC, "logo.png")
     if os.path.exists(logo_src):
         shutil.copy(logo_src, os.path.join(DIST, "logo.png"))
+    # Private admin page (login-protected by the Netlify functions). It reuses the same
+    # validator the server runs, so the browser and the server can never disagree.
+    admin_src = os.path.join(PUBLIC, "admin")
+    if os.path.isdir(admin_src):
+        shutil.copytree(admin_src, os.path.join(DIST, "admin"))
+        shutil.copy(os.path.join(ROOT, "netlify", "lib", "validate.js"), os.path.join(DIST, "admin", "validate.js"))
 
     # Pages
     write("index.html", render_home())
@@ -1399,7 +1414,7 @@ def build():
         write("brand/{}/index.html".format(b["slug"]), render_brand(b))
 
     # robots.txt + sitemap.xml
-    write("robots.txt", "User-agent: *\nAllow: /\nSitemap: {}/sitemap.xml\n".format(BASE_URL))
+    write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nSitemap: {}/sitemap.xml\n".format(BASE_URL))
     write("llms.txt", render_llms_txt())
 
     static_pages = ["/", "/about/", "/contact/", "/how-it-works/", "/faq/", "/privacy/", "/terms/", "/trademark-notice/", "/editorial-policy/", "/accessibility/"]
@@ -1410,8 +1425,8 @@ def build():
     url_entries = [(u, STATIC_PAGE_UPDATED.get(u, PAGE_DEFAULT_UPDATED)) for u in static_pages]
     for slug, cat in CATEGORIES.items():
         dates = [b["verifiedDate"] for b in brands_in(slug)]
-        if slug in CATEGORY_UPDATED:
-            dates.append(CATEGORY_UPDATED[slug])
+        if cat.get("updated"):
+            dates.append(cat["updated"])
         url_entries.append(("/category/{}/".format(slug), max(dates, default=PAGE_DEFAULT_UPDATED)))
     for b in BRANDS:
         url_entries.append(("/brand/{}/".format(b["slug"]), b["verifiedDate"]))

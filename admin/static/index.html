@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="admin-token" content="__ADMIN_TOKEN__">
+<title>aicrazed admin</title>
+<link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+<header class="topbar">
+  <strong class="topbar__title">aicrazed admin</strong>
+  <span id="state" class="pill">Loading…</span>
+  <span class="spacer"></span>
+  <button id="btn-save" type="button" disabled>Save</button>
+  <button id="btn-preview" type="button">Preview site ↗</button>
+  <button id="btn-publish" type="button" class="primary">Publish…</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Sections">
+    <div class="tabs" role="tablist">
+      <button type="button" data-tab="brands" class="tab is-active">Brands</button>
+      <button type="button" data-tab="categories" class="tab">Categories</button>
+      <button type="button" data-tab="site" class="tab">Site</button>
+      <button type="button" data-tab="checks" class="tab">Checks</button>
+    </div>
+    <div id="side-body"></div>
+  </nav>
+  <main id="main" class="main" tabindex="-1"></main>
+</div>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<dialog id="dialog"></dialog>
+<script src="/static/admin.js"></script>
+</body>
+</html>

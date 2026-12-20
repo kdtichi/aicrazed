@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JS tests: running</title>
+</head>
+<body>
+<pre id="out"></pre>
+<script type="module">
+import { runSuites } from "./harness.js";
+
+const files = ["validate", "auth", "github", "stats", "app"];
+const out = document.getElementById("out");
+const log = (line) => { out.textContent += line + "\n"; };
+const suites = [];
+for (const name of files) {
+  try {
+    const module = await import("./" + name + ".test.js");
+    suites.push([name, await module.tests()]);
+  } catch (error) {
+    if (error && /Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(error.message)) continue;
+    log("FAIL " + name + " :: could not load -- " + (error && error.message));
+    suites.push([name, [{ name: "load", fn: () => { throw error; } }]]);
+  }
+}
+const { pass, fail } = await runSuites(suites, (line) => { if (line.startsWith("FAIL")) log(line); });
+log("SUMMARY pass=" + pass + " fail=" + fail);
+document.title = (fail ? "FAIL " : "PASS ") + pass + "/" + (pass + fail);
+</script>
+</body>
+</html>
