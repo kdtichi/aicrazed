@@ -1,0 +1,2053 @@
+{
+ "today": "2026-12-17",
+ "base": {
+  "site": {
+   "name": "aicrazed",
+   "domain": "example.com",
+   "tagline": "Find the real support number.",
+   "description": "An independent guide.",
+   "contactEmail": "help@example.com",
+   "address": {
+    "streetAddress": "1 Test Street",
+    "addressLocality": "New Delhi",
+    "postalCode": "110025",
+    "addressCountry": "IN"
+   },
+   "featuredBrands": [
+    "alpha"
+   ]
+  },
+  "categories": {
+   "retail": {
+    "label": "Retail",
+    "slug": "retail",
+    "description": "Shops.",
+    "intro": "About retail support."
+   }
+  },
+  "brands": [
+   {
+    "slug": "alpha",
+    "name": "Alpha",
+    "category": "retail",
+    "aliases": [
+     "alpha help"
+    ],
+    "phone": "1-800-555-0100",
+    "phoneNote": "",
+    "phoneAltNote": "",
+    "chatType": "chat",
+    "chatUrl": "https://alpha.example/help",
+    "chatLabel": "Alpha help",
+    "hours": {
+     "mode": "247"
+    },
+    "verifiedDate": "2026-10-01",
+    "sourceUrl": "https://alpha.example/contact",
+    "sourceLabel": "Alpha contact page",
+    "commonIssues": [
+     {
+      "issue": "Issue 0",
+      "solution": "Check the order page first, then contact them."
+     },
+     {
+      "issue": "Issue 1",
+      "solution": "Check the order page first, then contact them."
+     },
+     {
+      "issue": "Issue 2",
+      "solution": "Check the order page first, then contact them."
+     },
+     {
+      "issue": "Issue 3",
+      "solution": "Check the order page first, then contact them."
+     },
+     {
+      "issue": "Issue 4",
+      "solution": "Check the order page first, then contact them."
+     }
+    ],
+    "avgWaitTime": "",
+    "bestTimeToCall": "",
+    "scamWarningNote": ""
+   }
+  ]
+ },
+ "validate": [
+  {
+   "name": "valid sample",
+   "ops": [],
+   "expect": {
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "bad contact email",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "site",
+      "contactEmail"
+     ],
+     "value": "not-an-email"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.contactEmail",
+      "message": "Enter a valid email address."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "email with trailing newline",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "site",
+      "contactEmail"
+     ],
+     "value": "a@b.co\n"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.contactEmail",
+      "message": "Enter a valid email address."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "missing address part",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "site",
+      "address",
+      "postalCode"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.address.postalCode",
+      "message": "This cannot be empty."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "site missing",
+   "ops": [
+    {
+     "op": "delete",
+     "path": [
+      "site"
+     ]
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site",
+      "message": "Site settings are missing."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "featured brand unknown",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "site",
+      "featuredBrands"
+     ],
+     "value": [
+      "alpha",
+      "ghost"
+     ]
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.featuredBrands",
+      "message": "Not a listed brand: ghost."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "site wording",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "site",
+      "description"
+     ],
+     "value": "Call now for help"
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": [
+     {
+      "path": "site.description",
+      "message": "Reads as if aicrazed is the company or provides support: \"call now\".",
+      "kind": "wording"
+     }
+    ]
+   }
+  },
+  {
+   "name": "category intro blank and slug mismatch",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "retail",
+      "intro"
+     ],
+     "value": " "
+    },
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "retail",
+      "slug"
+     ],
+     "value": "shops"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "categories[retail].slug",
+      "message": "The slug must equal the category key (retail)."
+     },
+     {
+      "path": "categories[retail].intro",
+      "message": "This cannot be empty."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "no categories",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "categories"
+     ],
+     "value": {}
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "categories",
+      "message": "At least one category is required."
+     },
+     {
+      "path": "brands[alpha].category",
+      "message": "Choose one of the existing categories."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "category wording",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "retail",
+      "intro"
+     ],
+     "value": "Talk to an agent today"
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": [
+     {
+      "path": "categories[retail].intro",
+      "message": "Reads as if aicrazed is the company or provides support: \"talk to an agent\".",
+      "kind": "wording"
+     }
+    ]
+   }
+  },
+  {
+   "name": "slug uppercase",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "slug"
+     ],
+     "value": "Alpha"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.featuredBrands",
+      "message": "Not a listed brand: alpha."
+     },
+     {
+      "path": "brands[Alpha].slug",
+      "message": "Use lowercase letters, numbers and single hyphens only."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "slug space",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "slug"
+     ],
+     "value": "al pha"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.featuredBrands",
+      "message": "Not a listed brand: alpha."
+     },
+     {
+      "path": "brands[al pha].slug",
+      "message": "Use lowercase letters, numbers and single hyphens only."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "slug empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "slug"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.featuredBrands",
+      "message": "Not a listed brand: alpha."
+     },
+     {
+      "path": "brands[].slug",
+      "message": "Use lowercase letters, numbers and single hyphens only."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "slug leading hyphen",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "slug"
+     ],
+     "value": "-alpha"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.featuredBrands",
+      "message": "Not a listed brand: alpha."
+     },
+     {
+      "path": "brands[-alpha].slug",
+      "message": "Use lowercase letters, numbers and single hyphens only."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "slug underscore",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "slug"
+     ],
+     "value": "alpha_"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.featuredBrands",
+      "message": "Not a listed brand: alpha."
+     },
+     {
+      "path": "brands[alpha_].slug",
+      "message": "Use lowercase letters, numbers and single hyphens only."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "slug trailing newline",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "slug"
+     ],
+     "value": "alpha\n"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.featuredBrands",
+      "message": "Not a listed brand: alpha."
+     },
+     {
+      "path": "brands[alpha\n].slug",
+      "message": "Use lowercase letters, numbers and single hyphens only."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "duplicate slug",
+   "ops": [
+    {
+     "op": "copy_brand",
+     "set": {}
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].slug",
+      "message": "Another brand already uses this slug."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "second brand ok",
+   "ops": [
+    {
+     "op": "copy_brand",
+     "set": {
+      "slug": "beta",
+      "name": "Beta"
+     }
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "unknown category",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "category"
+     ],
+     "value": "nope"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].category",
+      "message": "Choose one of the existing categories."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "name empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "name"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].name",
+      "message": "This cannot be empty."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "aliases blank entry",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "aliases"
+     ],
+     "value": [
+      "ok",
+      " "
+     ]
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].aliases",
+      "message": "Aliases must be a list of non-empty phrases."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "aliases not a list",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "aliases"
+     ],
+     "value": "alpha"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].aliases",
+      "message": "Aliases must be a list of non-empty phrases."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "phone null without note",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": null
+    },
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phoneAltNote"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": [
+     {
+      "path": "brands[alpha].phoneAltNote",
+      "message": "Say why there is no phone number (for example, quote the company)."
+     }
+    ]
+   }
+  },
+  {
+   "name": "phone null with note",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": null
+    },
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phoneAltNote"
+     ],
+     "value": "Alpha publishes no phone number."
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "phone words",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": "call us"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].phone",
+      "message": "Enter a real number (10 to 15 digits), or tick 'No public phone number'."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "phone too short",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": "123"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].phone",
+      "message": "Enter a real number (10 to 15 digits), or tick 'No public phone number'."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "phone empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].phone",
+      "message": "Enter a real number (10 to 15 digits), or tick 'No public phone number'."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "phone letters",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": "800-CALL-NOW"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].phone",
+      "message": "Enter a real number (10 to 15 digits), or tick 'No public phone number'."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "phone trailing newline",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": "1-800-555-0100\n"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].phone",
+      "message": "Enter a real number (10 to 15 digits), or tick 'No public phone number'."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "phone paren format",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": "(800) 207-7847"
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "phone plus format",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": "+1 833-315-8991"
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "phone not a string",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": 8005550100
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].phone",
+      "message": "Enter a real number (10 to 15 digits), or tick 'No public phone number'."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "chat type invalid",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "chatType"
+     ],
+     "value": "phone"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].chatType",
+      "message": "Choose chat, contact form or help center only."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "urls insecure",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "chatUrl"
+     ],
+     "value": "http://alpha.example/help"
+    },
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "sourceUrl"
+     ],
+     "value": "alpha.example"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].chatUrl",
+      "message": "Enter a full https:// address with no spaces."
+     },
+     {
+      "path": "brands[alpha].sourceUrl",
+      "message": "Enter a full https:// address with no spaces."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "url with space",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "sourceUrl"
+     ],
+     "value": "https://a.example/x y"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].sourceUrl",
+      "message": "Enter a full https:// address with no spaces."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "url javascript",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "sourceUrl"
+     ],
+     "value": "javascript:alert(1)"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].sourceUrl",
+      "message": "Enter a full https:// address with no spaces."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "url without dot",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "sourceUrl"
+     ],
+     "value": "https://localhost/x"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].sourceUrl",
+      "message": "Enter a full https:// address with no spaces."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "labels empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "chatLabel"
+     ],
+     "value": ""
+    },
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "sourceLabel"
+     ],
+     "value": " "
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].chatLabel",
+      "message": "This cannot be empty."
+     },
+     {
+      "path": "brands[alpha].sourceLabel",
+      "message": "This cannot be empty."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "hours 24/7",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "hours"
+     ],
+     "value": {
+      "mode": "247"
+     }
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "hours unspecified empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "hours"
+     ],
+     "value": {
+      "mode": "unspecified",
+      "text": ""
+     }
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].hours.text",
+      "message": "Write what is known about the hours."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "hours unspecified ok",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "hours"
+     ],
+     "value": {
+      "mode": "unspecified",
+      "text": "Weekdays 9 to 5."
+     }
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "hours detailed ok",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "hours"
+     ],
+     "value": {
+      "mode": "detailed",
+      "tz": "America/Los_Angeles",
+      "start": "04:00",
+      "end": "20:00",
+      "days": "daily"
+     }
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "hours detailed bad start",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "hours"
+     ],
+     "value": {
+      "mode": "detailed",
+      "tz": "America/Los_Angeles",
+      "start": "4am",
+      "end": "20:00",
+      "days": "daily"
+     }
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].hours.start",
+      "message": "Use 24-hour time such as 09:00."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "hours detailed bad end",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "hours"
+     ],
+     "value": {
+      "mode": "detailed",
+      "tz": "America/Los_Angeles",
+      "start": "04:00",
+      "end": "25:00",
+      "days": "daily"
+     }
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].hours.end",
+      "message": "Use 24-hour time such as 09:00."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "hours detailed bad days",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "hours"
+     ],
+     "value": {
+      "mode": "detailed",
+      "tz": "America/Los_Angeles",
+      "start": "04:00",
+      "end": "20:00",
+      "days": "weekends"
+     }
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].hours.days",
+      "message": "Choose daily or weekdays."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "hours detailed bad tz",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "hours"
+     ],
+     "value": {
+      "mode": "detailed",
+      "tz": "Pacific",
+      "start": "04:00",
+      "end": "20:00",
+      "days": "daily"
+     }
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].hours.tz",
+      "message": "Use a time zone name such as America/New_York."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "hours mode unknown",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "hours"
+     ],
+     "value": {
+      "mode": "always"
+     }
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].hours.mode",
+      "message": "Choose 24/7, a written note, or a daily window."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "date empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "verifiedDate"
+     ],
+     "value": ""
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].verifiedDate",
+      "message": "Use the date format YYYY-MM-DD."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "date wrong format",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "verifiedDate"
+     ],
+     "value": "10/01/2026"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].verifiedDate",
+      "message": "Use the date format YYYY-MM-DD."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "date not real",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "verifiedDate"
+     ],
+     "value": "2026-13-40"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].verifiedDate",
+      "message": "That is not a real date."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "date future",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "verifiedDate"
+     ],
+     "value": "2026-12-18"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].verifiedDate",
+      "message": "The 'last checked' date cannot be in the future."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "date today",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "verifiedDate"
+     ],
+     "value": "2026-12-17"
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": []
+   }
+  },
+  {
+   "name": "issue solution empty",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "commonIssues",
+      1
+     ],
+     "value": {
+      "issue": "Refunds",
+      "solution": ""
+     }
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].commonIssues[1].solution",
+      "message": "This cannot be empty."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "too few issues",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "commonIssues"
+     ],
+     "value": [
+      {
+       "issue": "a",
+       "solution": "b"
+      },
+      {
+       "issue": "a",
+       "solution": "b"
+      },
+      {
+       "issue": "a",
+       "solution": "b"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": [
+     {
+      "path": "brands[alpha].commonIssues",
+      "message": "Aim for 5 to 7 common issues (there are 3)."
+     }
+    ]
+   }
+  },
+  {
+   "name": "too many issues",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "commonIssues"
+     ],
+     "value": [
+      {
+       "issue": "a",
+       "solution": "b"
+      },
+      {
+       "issue": "a",
+       "solution": "b"
+      },
+      {
+       "issue": "a",
+       "solution": "b"
+      },
+      {
+       "issue": "a",
+       "solution": "b"
+      },
+      {
+       "issue": "a",
+       "solution": "b"
+      },
+      {
+       "issue": "a",
+       "solution": "b"
+      },
+      {
+       "issue": "a",
+       "solution": "b"
+      },
+      {
+       "issue": "a",
+       "solution": "b"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": [
+     {
+      "path": "brands[alpha].commonIssues",
+      "message": "Aim for 5 to 7 common issues (there are 8)."
+     }
+    ]
+   }
+  },
+  {
+   "name": "issues not a list",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "commonIssues"
+     ],
+     "value": "none"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "brands[alpha].commonIssues",
+      "message": "Common issues must be a list."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "wording call now",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "commonIssues",
+      0,
+      "solution"
+     ],
+     "value": "Call now and talk to an agent who will fix it."
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": [
+     {
+      "path": "brands[alpha].commonIssues[0].solution",
+      "message": "Reads as if aicrazed is the company or provides support: \"call now\".",
+      "kind": "wording"
+     },
+     {
+      "path": "brands[alpha].commonIssues[0].solution",
+      "message": "Reads as if aicrazed is the company or provides support: \"talk to an agent\".",
+      "kind": "wording"
+     }
+    ]
+   }
+  },
+  {
+   "name": "wording ads policy",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "commonIssues",
+      0,
+      "solution"
+     ],
+     "value": "Use the account recovery form to reset your password."
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": [
+     {
+      "path": "brands[alpha].commonIssues[0].solution",
+      "message": "Google Ads may treat \"account recovery\" help as third-party tech support.",
+      "kind": "ads-policy"
+     },
+     {
+      "path": "brands[alpha].commonIssues[0].solution",
+      "message": "Google Ads may treat \"reset your password\" help as third-party tech support.",
+      "kind": "ads-policy"
+     }
+    ]
+   }
+  },
+  {
+   "name": "wording in notes",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phoneNote"
+     ],
+     "value": "Guaranteed answer"
+    },
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "scamWarningNote"
+     ],
+     "value": "We are the official line"
+    }
+   ],
+   "expect": {
+    "errors": [],
+    "warnings": [
+     {
+      "path": "brands[alpha].phoneNote",
+      "message": "Reads as if aicrazed is the company or provides support: \"guaranteed\".",
+      "kind": "wording"
+     },
+     {
+      "path": "brands[alpha].scamWarningNote",
+      "message": "Reads as if aicrazed is the company or provides support: \"we are the official\".",
+      "kind": "wording"
+     }
+    ]
+   }
+  },
+  {
+   "name": "brands not a list",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands"
+     ],
+     "value": "oops"
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.featuredBrands",
+      "message": "Not a listed brand: alpha."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "brand not an object",
+   "ops": [
+    {
+     "op": "set",
+     "path": [
+      "brands"
+     ],
+     "value": [
+      "oops"
+     ]
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "site.featuredBrands",
+      "message": "Not a listed brand: alpha."
+     },
+     {
+      "path": "brands[]",
+      "message": "This brand is malformed."
+     }
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "data not an object",
+   "ops": [
+    {
+     "op": "set",
+     "path": [],
+     "value": [
+      "x"
+     ]
+    }
+   ],
+   "expect": {
+    "errors": [
+     {
+      "path": "",
+      "message": "The data file is not a JSON object."
+     }
+    ],
+    "warnings": []
+   }
+  }
+ ],
+ "change": [
+  {
+   "name": "phone changed, same date",
+   "old": [],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": "1-800-555-0199"
+    }
+   ],
+   "expect": [
+    {
+     "path": "brands[alpha].verifiedDate",
+     "message": "Contact details changed but 'last checked' did not. Recheck the company's page and update the date.",
+     "kind": "dates"
+    }
+   ]
+  },
+  {
+   "name": "date bumped, nothing else",
+   "old": [],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "verifiedDate"
+     ],
+     "value": "2026-12-17"
+    }
+   ],
+   "expect": [
+    {
+     "path": "brands[alpha].verifiedDate",
+     "message": "'Last checked' changed but no contact detail did. Only do this if you really rechecked the company's page today.",
+     "kind": "dates"
+    }
+   ]
+  },
+  {
+   "name": "both changed",
+   "old": [],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": "1-800-555-0199"
+    },
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "verifiedDate"
+     ],
+     "value": "2026-12-17"
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "new brand",
+   "old": [],
+   "new": [
+    {
+     "op": "copy_brand",
+     "set": {
+      "slug": "beta",
+      "name": "Beta"
+     }
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "hours changed, same date",
+   "old": [],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "hours"
+     ],
+     "value": {
+      "mode": "unspecified",
+      "text": "New hours."
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "brands[alpha].verifiedDate",
+     "message": "Contact details changed but 'last checked' did not. Recheck the company's page and update the date.",
+     "kind": "dates"
+    }
+   ]
+  },
+  {
+   "name": "source changed, same date",
+   "old": [],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "sourceUrl"
+     ],
+     "value": "https://alpha.example/new"
+    }
+   ],
+   "expect": [
+    {
+     "path": "brands[alpha].verifiedDate",
+     "message": "Contact details changed but 'last checked' did not. Recheck the company's page and update the date.",
+     "kind": "dates"
+    }
+   ]
+  },
+  {
+   "name": "note only",
+   "old": [],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "scamWarningNote"
+     ],
+     "value": "Careful."
+    }
+   ],
+   "expect": []
+  },
+  {
+   "name": "missing vs null phone note",
+   "old": [
+    {
+     "op": "delete",
+     "path": [
+      "brands",
+      0,
+      "phoneLineLabel"
+     ]
+    }
+   ],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phoneLineLabel"
+     ],
+     "value": null
+    }
+   ],
+   "expect": []
+  }
+ ],
+ "stamp": [
+  {
+   "name": "intro changed",
+   "old": [],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "retail",
+      "intro"
+     ],
+     "value": "Rewritten."
+    }
+   ],
+   "expect": {
+    "retail": "2026-12-17"
+   }
+  },
+  {
+   "name": "unchanged keeps date",
+   "old": [
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "retail",
+      "updated"
+     ],
+     "value": "2026-10-12"
+    }
+   ],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "retail",
+      "updated"
+     ],
+     "value": "2026-10-12"
+    }
+   ],
+   "expect": {
+    "retail": "2026-10-12"
+   }
+  },
+  {
+   "name": "unchanged no date",
+   "old": [],
+   "new": [],
+   "expect": {
+    "retail": null
+   }
+  },
+  {
+   "name": "new category",
+   "old": [],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "air"
+     ],
+     "value": {
+      "label": "Air",
+      "slug": "air",
+      "description": "d",
+      "intro": "i"
+     }
+    }
+   ],
+   "expect": {
+    "retail": null,
+    "air": "2026-12-17"
+   }
+  },
+  {
+   "name": "label changed with old date",
+   "old": [
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "retail",
+      "updated"
+     ],
+     "value": "2026-10-12"
+    }
+   ],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "retail",
+      "updated"
+     ],
+     "value": "2026-10-12"
+    },
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "retail",
+      "label"
+     ],
+     "value": "Shops"
+    }
+   ],
+   "expect": {
+    "retail": "2026-12-17"
+   }
+  }
+ ],
+ "summary": [
+  {
+   "name": "phone, new brand, category",
+   "old": [],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "brands",
+      0,
+      "phone"
+     ],
+     "value": "1-800-555-0199"
+    },
+    {
+     "op": "copy_brand",
+     "set": {
+      "slug": "beta",
+      "name": "Beta"
+     }
+    },
+    {
+     "op": "set",
+     "path": [
+      "categories",
+      "retail",
+      "intro"
+     ],
+     "value": "Rewritten."
+    }
+   ],
+   "expect": {
+    "summary": {
+     "brandsAdded": [
+      "beta"
+     ],
+     "brandsRemoved": [],
+     "brandsChanged": [
+      "alpha"
+     ],
+     "categoriesAdded": [],
+     "categoriesChanged": [
+      "retail"
+     ],
+     "siteChanged": false
+    },
+    "message": "Admin panel: add beta; update alpha; edit categories retail"
+   }
+  },
+  {
+   "name": "site only",
+   "old": [],
+   "new": [
+    {
+     "op": "set",
+     "path": [
+      "site",
+      "tagline"
+     ],
+     "value": "New tagline"
+    }
+   ],
+   "expect": {
+    "summary": {
+     "brandsAdded": [],
+     "brandsRemoved": [],
+     "brandsChanged": [],
+     "categoriesAdded": [],
+     "categoriesChanged": [],
+     "siteChanged": true
+    },
+    "message": "Admin panel: edit site settings"
+   }
+  },
+  {
+   "name": "brand removed",
+   "old": [
+    {
+     "op": "copy_brand",
+     "set": {
+      "slug": "beta",
+      "name": "Beta"
+     }
+    }
+   ],
+   "new": [],
+   "expect": {
+    "summary": {
+     "brandsAdded": [],
+     "brandsRemoved": [
+      "beta"
+     ],
+     "brandsChanged": [],
+     "categoriesAdded": [],
+     "categoriesChanged": [],
+     "siteChanged": false
+    },
+    "message": "Admin panel: remove beta"
+   }
+  },
+  {
+   "name": "nothing",
+   "old": [],
+   "new": [],
+   "expect": {
+    "summary": {
+     "brandsAdded": [],
+     "brandsRemoved": [],
+     "brandsChanged": [],
+     "categoriesAdded": [],
+     "categoriesChanged": [],
+     "siteChanged": false
+    },
+    "message": "Admin panel: update site data"
+   }
+  }
+ ]
+}

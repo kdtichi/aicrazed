@@ -1,0 +1,9 @@
+{
+  "name": "aicrazed",
+  "private": true,
+  "type": "module",
+  "description": "aicrazed.com: static site (built by build/build.py) plus the Netlify functions behind the private admin page.",
+  "dependencies": {
+    "@netlify/blobs": "11.1.13"
+  }
+}

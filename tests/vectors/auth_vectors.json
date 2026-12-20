@@ -1,0 +1,30 @@
+{
+ "password": "correct horse battery",
+ "iterations": 1000,
+ "salt_bytes": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "hash": "pbkdf2$1000$AAECAwQFBgcICQoLDA0ODw$AhaeZ02AwPxykuhhDI8XvhQN8GKvmqM-qF6qvs_98I0",
+ "totp": {
+  "secret_ascii": "12345678901234567890",
+  "secret_base32": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+  "time": 59,
+  "digits8": "94287082",
+  "digits6": "287082"
+ }
+}

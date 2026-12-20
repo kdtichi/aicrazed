@@ -71,7 +71,7 @@ Everything lives in `data/brands.json`. Add an object to the `brands` array:
 
 - **Never invent a phone number, hours, or a fact you can't source.** If a company doesn't publish a phone number, set `"phone": null` and explain why in `phoneAltNote` — the page will render an honest "does not publish a number" notice instead. This site's entire value proposition is that every fact is checked against the company's own official page; a wrong number here is worse than no number.
 - **`phoneLineLabel`** (optional) names what the main number is when it is a department line rather than general customer service, e.g. `"technical support line (website and account issues)"`. It changes the lead sentence, the FAQ answer, the schema `contactType` and `llms.txt` to say so. Leave it out for a normal customer-service number. Put the general line, if it's different, in `phoneNote`.
-- **`sourceUrl` must be the company's own official domain**, never a forum, review site, or aggregator. `verifiedDate` is the date you actually checked it — don't bump it to "today" just to look fresh; that's what `sitemap.xml`'s `lastmod` and the on-page "Verified" stamp both key off of. Static pages' `lastmod` comes from `STATIC_PAGE_UPDATED` / `CATEGORY_UPDATED` in `build/build.py`: change a date there only when that page's content really changed, not for nav or markup edits.
+- **`sourceUrl` must be the company's own official domain**, never a forum, review site, or aggregator. `verifiedDate` is the date you actually checked it — don't bump it to "today" just to look fresh; that's what `sitemap.xml`'s `lastmod` and the on-page "Verified" stamp both key off of. Static pages' `lastmod` comes from `STATIC_PAGE_UPDATED` in `build/build.py`; a category page's comes from the newest of its brands' `verifiedDate` and the category's own `updated` field (the admin panel sets `updated` automatically when the category text really changes). Change dates only when content really changed, never for nav or markup edits.
 - **`commonIssues` needs 5–7 entries**, each `{"issue": "...", "solution": "..."}`. The `issue` should be a real category pulled from that company's own help center navigation, not invented. The `solution` should be **generic, universally-true guidance** ("check X first, then contact them with Y ready") — never a specific policy, refund window, or procedure you haven't actually verified for that company. That distinction is deliberate: writing genuine per-company resolution steps for every issue on every brand would need real per-issue research we haven't done, and a plausible-sounding invented one is worse than a generic one. See `build/generate_issue_solutions.py` for the category/template set and the tone to match — it's a one-off migration script, not part of the main build, but the `categorize()`/`solution_for()` logic is worth reusing rather than writing new solution text ad hoc.
 - **`hours.mode`** is one of three shapes:
   - `{"mode": "247"}` — literally 24/7, no other fields needed.
@@ -105,3 +105,32 @@ All icons and illustrations are original inline SVG line art (see `CATEGORY_ICON
 
 - No Node/npm/Homebrew on the original dev machine — the entire build is Python stdlib only, on purpose. Don't add an npm dependency without a good reason.
 - `preview_start`-style dev-server tooling had a sandbox bug (denied `getcwd()`) in the original environment; `build/serve.py` works around it by never calling `os.getcwd()`. If dev-server tooling fails mysteriously in a similar way, that's likely why.
+
+## Admin panel
+
+Edit brands, categories and site settings in a web page instead of in `data/brands.json`.
+
+```bash
+python3 -m admin          # or double-click start-admin.command
+```
+
+It opens at http://127.0.0.1:8765 and only ever runs on your own computer; nothing is exposed to the internet. Press Ctrl+C in the terminal to stop it.
+
+**Workflow:** edit, then **Save** (checks the data, keeps a backup in `data/.backups/`, rebuilds a preview), then **Preview site**, then **Publish** (commits only `data/brands.json` and pushes to `main`, which deploys the live site).
+
+**What it checks:** the same rules as above. Errors block saving (bad phone number, non-https links, impossible dates, missing fields). Warnings are advice: changed contact details without a new "last checked" date, a "last checked" date changed with no real change, wording that sounds like we are the company, and login or account-recovery help that Google Ads treats as tech support (see the Checks tab).
+
+**What it does not edit:** the wording of the About, Privacy, Terms, Trademark, Editorial Policy, Accessibility, How It Works and FAQ pages, the header and footer text, and the layout. Those live in `build/build.py` and `public/css/main.css`.
+
+**New brands** fall back to the default social preview image until you add `public/og/<slug>.png`.
+
+**If Publish says GitHub has newer changes:** run `git pull --no-rebase --no-edit` in the project folder, reload the panel, then publish again. Publishing never force-pushes.
+
+**Tests:** `python3 -m unittest discover -s tests -t .`
+
+## Admin page (edit brands, see visitors)
+
+A login-protected page at `/admin/` edits `data/brands.json` through GitHub and shows visitor
+counts. Setup steps, security notes and limits: [docs/admin-setup.md](docs/admin-setup.md).
+Tests: `python3 -m unittest discover -s tests -t .` and, in a browser, `python3 tests-js/serve.py`
+then open `http://127.0.0.1:4190/tests-js/run.html`.
