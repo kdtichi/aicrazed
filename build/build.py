@@ -33,8 +33,8 @@ STATIC_PAGE_UPDATED = {
     "/": "2026-10-12",
     "/about/": "2026-10-01",
     "/contact/": "2026-10-01",
-    "/privacy/": "2026-12-17",
-    "/faq/": "2026-12-17",
+    "/privacy/": "2026-12-21",
+    "/faq/": "2026-12-21",
 }
 
 
@@ -200,6 +200,7 @@ def layout(title, description, path, body, extra_head="", json_ld="", robots="in
         <li><a href="/editorial-policy/">Editorial Policy</a></li>
         <li><a href="/accessibility/">Accessibility</a></li>
         <li><button type="button" id="fonts-optout-toggle" class="footer-legal-toggle">Turn off Google Fonts</button></li>
+        <li><button type="button" id="cookie-choices" class="footer-legal-toggle">Cookie choices</button></li>
       </ul>
     </div>
   </div>
@@ -208,7 +209,7 @@ def layout(title, description, path, body, extra_head="", json_ld="", robots="in
 <script src="/js/hours.js" defer></script>
 <script src="/js/fonts-optout.js" defer></script>
 <script src="/js/nav-toggle.js" defer></script>
-<script src="/js/v.js" defer></script>
+<script src="/js/analytics.js" defer></script>
 </body>
 </html>
 """.format(
@@ -974,15 +975,15 @@ def render_privacy():
 </section>
 <section class="section container">
   <div class="prose">
-    <p><strong>Effective date: September 8, 2026</strong> &middot; Last updated: December 17, 2026</p>
+    <p><strong>Effective date: September 8, 2026</strong> &middot; Last updated: December 21, 2026</p>
 
     <p>aicrazed (&ldquo;aicrazed,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) publishes an independent directory of publicly available customer service contact information. This policy explains what little information we collect, and why.</p>
 
     <h2>Information we collect</h2>
     <p><strong>Information you send us.</strong> If you email us at <a href="mailto:help@aicrazed.com">help@aicrazed.com</a> &mdash; to report an outdated listing, request a brand be added, or ask a question &mdash; we receive your email address and whatever else you choose to include in that message. We use it only to respond to you and to investigate or correct the listing you wrote in about.</p>
     <p><strong>Information collected automatically.</strong> Like most websites, our hosting provider's servers log standard technical information with each request &mdash; things like IP address, browser type, the page requested, and the time of the request. We use these logs only to keep the site running securely and to understand aggregate traffic patterns (for example, which pages are popular). We do not use this information to build individual profiles or to track you across other sites.</p>
-    <p><strong>Visit counter.</strong> We run our own simple visit counter. When a page loads, your browser tells our server which page was opened and which website sent you (if any). The server also sees your IP address, browser and rough country for that one request, but it does not store your IP address or any identifier that follows you. It adds one to a daily total for that page, referring site, country and device type, and keeps a short-lived, one-way scrambled marker for the day only so that a repeat visit the same day is not counted as a new visitor. The markers are deleted after the day ends. We also keep a count of page views per minute, with no identifiers at all, for about an hour so that we can see what is being read right now. No cookies are used, nothing is shared with another company, and nothing is counted if your browser sends Do Not Track or Global Privacy Control, or if you block scripts.</p>
-    <p><strong>Cookies and local storage.</strong> aicrazed sets no cookies for visitors &mdash; no advertising cookies, no tracking cookies, no third-party analytics. (A sign-in cookie exists only on the private staff page used to edit listings; visitors never receive it.) That&rsquo;s also why you won&rsquo;t see a cookie banner here: there&rsquo;s nothing to ask your consent for on our end. (The one exception is the font request described just below.) Some pages use your browser&rsquo;s local storage for small, on-device conveniences, like remembering a UI preference; that data stays on your device and is never sent to us.</p>
+    <p><strong>Analytics (only with your permission).</strong> If you click Accept on the cookie banner, we use Google Analytics 4 to count visits and see which pages are useful. Google then sets cookies named <code>_ga</code> and <code>_ga_</code> followed by an ID, and receives information about your visit &mdash; the page, your browser and device type, an approximate location, and your IP address as part of the request &mdash; under <a href="https://policies.google.com/privacy" rel="nofollow noopener" target="_blank">Google&rsquo;s Privacy Policy</a>. We have switched off Google signals and ad personalization, we do not use this data for advertising, and we do not link it to any advertising account. If you click Decline, or your browser sends Do Not Track or Global Privacy Control, nothing is requested from Google and no analytics cookies are set. You can change your choice at any time with &ldquo;Cookie choices&rdquo; in the footer of any page.</p>
+    <p><strong>Cookies and local storage.</strong> Apart from the optional analytics cookies described above, aicrazed sets no cookies for visitors &mdash; no advertising cookies and no tracking cookies. (A sign-in cookie exists only on the private staff page used to edit listings; visitors never receive it.) Your cookie choice, your Google Fonts choice and other small on-device conveniences, like remembering a UI preference, are kept in your browser&rsquo;s local storage; that data stays on your device and is never sent to us. (The font request described just below is the other exception to &ldquo;nothing is sent&rdquo;.)</p>
     <p><strong>Fonts.</strong> This site loads typefaces from Google Fonts rather than storing them ourselves. That means your browser makes a direct request to Google&rsquo;s servers to fetch them, which exposes your IP address to Google under its own privacy practices &mdash; not ours, and not something we control. No cookie is set by this request, but the IP address itself is personal data under laws like the GDPR, and courts in some jurisdictions have held that sending it to Google this way can require consent. If that matters to you, click &ldquo;Turn off Google Fonts&rdquo; in the footer of any page &mdash; it stops your browser from ever making that request, on this device, and the site falls back to your system&rsquo;s own fonts. See <a href="https://policies.google.com/privacy" rel="nofollow noopener" target="_blank">Google&rsquo;s Privacy Policy</a> for how Google handles the request when it does happen.</p>
 
     <h2>External links</h2>
@@ -1236,7 +1237,7 @@ FAQ_ITEMS = [
     ),
     (
         "Do you collect my personal information?",
-        "We don’t track you, and we don’t use advertising or analytics cookies. We count page views with our own simple counter that stores no cookies, no IP addresses and nothing that identifies you, and it respects Do Not Track. If you email us, we only use that to respond and to fix the listing you wrote in about. Full details are in the Privacy Policy.",
+        "We don’t use advertising cookies or sell anything about you. Only if you click Accept on the cookie banner do we use Google Analytics to count visits; if you decline, nothing is sent to Google. If you email us, we only use that to respond and to fix the listing you wrote in about. Full details are in the Privacy Policy.",
     ),
     (
         "I think I called a scam number — what do I do?",

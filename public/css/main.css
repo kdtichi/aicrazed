@@ -826,3 +826,40 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .phone-number { min-height: 44px; }
   .footer-nav a, .footer-legal-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* Analytics consent banner */
+.consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  background: var(--bg-raised);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 10px 34px rgba(27, 23, 18, 0.22);
+}
+.consent__text { margin: 0; flex: 1 1 320px; font-size: 0.92rem; line-height: 1.5; color: var(--ink-soft); }
+.consent__text a { color: var(--accent); }
+.consent__actions { display: flex; gap: 10px; }
+.consent__btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  background: transparent;
+  color: var(--accent);
+}
+.consent__btn--main { background: var(--accent); color: var(--accent-ink); }
+.consent__btn:hover { filter: brightness(0.93); }
+.consent__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
