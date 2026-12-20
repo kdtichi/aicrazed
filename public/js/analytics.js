@@ -1,9 +1,10 @@
-// Google Analytics 4, loaded only after the visitor clicks Accept.
+// Google Analytics 4 and the Google Ads tag, loaded only after the visitor clicks Accept.
 // Nothing from Google is requested before consent, and nothing is requested at all
 // if the browser sends Do Not Track or Global Privacy Control.
 (function () {
   "use strict";
   var MEASUREMENT_ID = "G-MDVY6NF66N";
+  var ADS_ID = "AW-18485838764";
   var KEY = "aicrazed-analytics";
   var banner = null;
 
@@ -23,13 +24,13 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", MEASUREMENT_ID, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
-    });
+    var options = { allow_google_signals: false, allow_ad_personalization_signals: false };
+    window.gtag("config", MEASUREMENT_ID, options);
+    window.gtag("config", ADS_ID, { allow_ad_personalization_signals: false });
     var script = document.createElement("script");
     script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
+    // Either ID loads the same library; each config call above fetches its own settings.
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + ADS_ID;
     document.head.appendChild(script);
   }
 
@@ -41,7 +42,8 @@
     else domains.push("." + host);
     document.cookie.split(";").forEach(function (cookie) {
       var name = cookie.split("=")[0].trim();
-      if (name !== "_ga" && name.indexOf("_ga_") !== 0) return;
+      var isGoogle = name === "_ga" || name.indexOf("_ga_") === 0 || name.indexOf("_gcl_") === 0 || name === "_gac";
+    if (!isGoogle) return;
       domains.forEach(function (domain) {
         document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=" + domain;
       });
@@ -83,7 +85,7 @@
     banner.setAttribute("aria-label", "Cookie choices");
     var text = document.createElement("p");
     text.className = "consent__text";
-    text.appendChild(document.createTextNode("May we use Google Analytics cookies to count visits and see which pages are useful? No advertising, and the site works the same if you decline. "));
+    text.appendChild(document.createTextNode("May we use Google cookies to count visits and see which pages are useful? No advertising, and the site works the same if you decline. "));
     var link = document.createElement("a");
     link.href = "/privacy/";
     link.textContent = "Details";
